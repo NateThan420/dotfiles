@@ -1,0 +1,53 @@
+include "./cfg/autostart.kdl"
+include "./cfg/keybinds.kdl"
+include "./cfg/input.kdl"
+include "./cfg/display.kdl"
+include "./cfg/layout.kdl"
+include "./cfg/rules.kdl"
+include "./cfg/misc.kdl"
+
+
+spawn-at-startup "udiskie" "--tray"
+
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+
+output "HDMI-A-3" {
+    mode "1920x1080@100.0"
+   variable-refresh-rate
+}
+
+
+
+input {
+  mouse {
+    accel-profile "flat"
+    accel-speed 0.0
+  }
+  keyboard {
+    repeat-delay 200
+    repeat-rate 50
+    xkb {
+      options "caps:super"
+    }
+  }
+}
+
+
+binds {
+    // Toggles the session/power overlay
+    Mod+X { 
+        spawn "noctalia" "msg" "panel-toggle" "session"
+    }
+    // Mirrors the currently focused output safely
+    Mod+Ctrl+M { 
+        spawn-sh "wl-mirror $(niri msg -j focused-output | jq -r .name)"
+    }
+    // Gracefully reloads both Niri and Noctalia configs at once
+    Mod+Shift+R { 
+        spawn-sh "niri msg action do-reload-config && noctalia msg config-reload" 
+    }
+}
+
+
+
