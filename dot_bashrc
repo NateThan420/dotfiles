@@ -9,12 +9,20 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 PS1='[\u@\h \W]\$ '
 
-
 export SUDO_EDITOR=nvim
 export EDITOR=nvim
 export VISUAL=nvim
 
-
 export XDG_DATA_DIRS="$HOME/.nix-profile/share:$XDG_DATA_DIRS"
 
 export WLR_RENDERER=vulkan
+
+# ReactOS Build Environment Alias
+export ROSBE_PATH="$HOME/RosBE"
+if [ -d "$ROSBE_PATH" ]; then
+  alias rosbe=". $ROSBE_PATH/RosBE.sh"
+fi
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

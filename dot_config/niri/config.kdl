@@ -20,6 +20,7 @@ output "HDMI-A-3" {
 
 
 input {
+
   mouse {
     accel-profile "flat"
     accel-speed 0.0
@@ -46,6 +47,10 @@ binds {
     // Gracefully reloads both Niri and Noctalia configs at once
     Mod+Shift+R { 
         spawn-sh "niri msg action do-reload-config && noctalia msg config-reload" 
+    }
+
+    Mod+Period { 
+        spawn "bemoji" "-p" "fuzzel -d" "-t"; 
     }
 }
 
