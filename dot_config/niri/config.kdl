@@ -54,5 +54,21 @@ binds {
     }
 }
 
+layout {
+    // Inner spacing / transparent border
+    border {
+        width 3
+        active-color "transparent"
+        inactive-color "transparent"
+    }
+
+    // Outer white focus ring
+    focus-ring {
+        width 3
+        active-color "#ffffff"
+        inactive-color "#505050"
+    }
+}
+
 
 
